@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Love Story</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ffe4ec, #fff0f5, #fde2e4);
+      color: #3a3a3a;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      color: #ff3e6c;
+      margin-top: 50px;
+      animation: fadeIn 2s ease;
+    }
+
+    h2 {
+      color: #ff6b81;
+      margin-top: 40px;
+      font-size: 1.6rem;
+    }
+
+    #timer {
+      font-size: 1.4rem;
+      font-weight: 500;
+      margin-top: 10px;
+      background: rgba(255, 182, 193, 0.2);
+      display: inline-block;
+      padding: 15px 25px;
+      border-radius: 15px;
+      color: #d63384;
+      box-shadow: 0 5px 15px rgba(255, 192, 203, 0.5);
+    }
+
+    .gallery {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin: 50px 0;
+    }
+
+    .gallery img {
+      width: 240px;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.05);
+    }
+
+    footer {
+      padding: 20px;
+      font-size: 0.9rem;
+      color: #6a1e55;
+      margin-bottom: 20px;
+    }
+
+    /* Floating Hello Kitty stickers */
+    .sticker {
+      position: fixed;
+      width: 80px;
+      height: 80px;
+      z-index: 1;
+      opacity: 0.8;
+      pointer-events: none;
+      animation: float 12s infinite ease-in-out;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      20% { opacity: 1; }
+      50% { transform: translateY(50vh) rotate(180deg); }
+      80% { opacity: 1; }
+      100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 768px) {
+      h1 { font-size: 2.3rem; }
+      .gallery img { width: 160px; height: 160px; }
+      .sticker { width: 60px; height: 60px; }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Our Love Story</h1>
+  <h2>Together Since July 23, 2025</h2>
+  <div id="timer">Loading...</div>
+
+  <div class="gallery">
+    <img src="https://i.ibb.co.com/dJt6gr2N/IMG-20251024-WA0002.jpg" alt="Memory 1">
+    <img src="https://i.ibb.co.com/HLJM7PcK/IMG-20251024-WA0003.jpg" alt="Memory 2">
+    <img src="https://i.ibb.co.com/S7fCKM6c/IMG-20251024-WA0004.jpg" alt="Memory 3">
+    <img src="https://i.ibb.co.com/KxbMWJqS/IMG-20251024-WA0006.jpg" alt="Memory 4">
+  </div>
+
+  <footer>© 2025 Our Love Story | Made with 💖</footer>
+
+  <!-- Floating Hello Kitty Stickers -->
+  <img src="https://media.giphy.com/media/3ohzdPjBKfYwZ6zEDe/giphy.gif" class="sticker" style="left:10%; animation-delay: 0s;">
+  <img src="https://media.giphy.com/media/l3vR9O2KXhZr3F5hW/giphy.gif" class="sticker" style="left:50%; animation-delay: 3s;">
+  <img src="https://media.giphy.com/media/xT9IgIc0lryrxvqVGM/giphy.gif" class="sticker" style="left:80%; animation-delay: 6s;">
+
+  <script>
+    const startDate = new Date("July 23, 2025 00:00:00").getTime();
+
+    function updateTimer() {
+      const now = new Date().getTime();
+      const distance = now - startDate;
+
+      const months = Math.floor(distance / (1000 * 60 * 60 * 24 * 30.4375));
+      const days = Math.floor((distance % (1000 * 60 * 60 * 24 * 30.4375)) / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById("timer").innerHTML =
+        `${months} Months ${days} Days ${hours} Hours ${minutes} Minutes ${seconds} Seconds`;
+    }
+
+    updateTimer();
+    setInterval(updateTimer, 1000);
+  </script>
+</body>
+</html>
